@@ -73,12 +73,12 @@ export async function POST(request: NextRequest) {
     const result = payload as { Messages?: Array<{ Status?: string; Errors?: unknown[] }> } | null;
     if (!response.ok || result?.Messages?.[0]?.Status !== "success") {
       console.error("Mailjet contact delivery failed", { status: response.status, messageErrors: result?.Messages?.[0]?.Errors });
-      return NextResponse.json({ error: "We couldn't deliver your message right now. Please try again or email hello@arcadelx.com." }, { status: 502 });
+      return NextResponse.json({ error: "We couldn't deliver your message right now. Please try again or email info@nileegames.com." }, { status: 502 });
     }
     processed.set(submissionId, Date.now() + 10 * 60_000);
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Mailjet contact request failed", error instanceof Error ? { name: error.name, message: error.message } : { message: "Unknown delivery error" });
-    return NextResponse.json({ error: "We couldn't deliver your message right now. Please try again or email hello@arcadelx.com." }, { status: 502 });
+    return NextResponse.json({ error: "We couldn't deliver your message right now. Please try again or email info@nileegames.com." }, { status: 502 });
   }
 }
