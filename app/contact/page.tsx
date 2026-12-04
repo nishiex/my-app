@@ -44,6 +44,14 @@ const SUBJECTS = [
   "Technical Support",
 ];
 
+const INQUIRY_BY_SUBJECT: Record<string, "General inquiry" | "Pricing and orders" | "Host a kiosk" | "Request a demo" | "Technical support"> = {
+  "General Inquiry": "General inquiry",
+  "Order & Pricing": "Pricing and orders",
+  "Partnership / Host a Kiosk": "Host a kiosk",
+  "Request a Demo": "Request a demo",
+  "Technical Support": "Technical support",
+};
+
 const ACCENT = {
   cyan: "border-cyan-400/20 bg-cyan-400/[0.05] text-cyan-300",
   fuchsia: "border-fuchsia-400/20 bg-fuchsia-400/[0.05] text-fuchsia-300",
@@ -62,6 +70,8 @@ export default function ContactPage() {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -122,33 +132,39 @@ export default function ContactPage() {
     return next;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
     const found = validate();
     if (Object.keys(found).length) {
       setErrors(found);
       return;
     }
-
-    // No backend on this static site: compose a pre-filled email to the
-    // ARCADELX inbox so the message is actually delivered via the visitor's
-    // own mail client, then show an on-page confirmation.
-    const bodyLines = [
-      `Name: ${form.name}`,
-      `Email: ${form.email}`,
-      form.phone && `Phone: ${form.phone}`,
-      form.company && `Company: ${form.company}`,
-      "",
-      form.message,
-    ].filter(Boolean);
-
-    const mailto =
-      `mailto:hello@arcadelx.com` +
-      `?subject=${encodeURIComponent(`[${form.subject}] — ${form.name}`)}` +
-      `&body=${encodeURIComponent(bodyLines.join("\n"))}`;
-
-    window.location.href = mailto;
-    setSent(true);
+    setSending(true);
+    setSubmitError("");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": crypto.randomUUID(),
+        },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          inquiry: INQUIRY_BY_SUBJECT[form.subject],
+          message: [`Company: ${form.company || "Not provided"}`, "", form.message].join("\n"),
+        }),
+      });
+      const result = (await response.json().catch(() => null)) as { error?: string } | null;
+      if (!response.ok) throw new Error(result?.error || "We couldn't send your message right now.");
+      setSent(true);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "We couldn't send your message right now.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -206,11 +222,11 @@ export default function ContactPage() {
                 <CheckCircle size={34} weight="duotone" />
               </span>
               <h2 className="text-2xl font-medium tracking-tight text-white">
-                Thanks — your message is on its way.
+                Thanks — your message has been sent.
               </h2>
               <p className="mt-3 max-w-md text-sm leading-7 text-slate-400">
-                Your email client should have opened with your message ready to
-                send. If it didn&apos;t, reach us directly at{" "}
+                Your message was delivered to the ARCADELX team. If you need us
+                directly, reach us at{" "}
                 <a
                   href="mailto:hello@arcadelx.com"
                   className="text-cyan-300 underline decoration-cyan-300/30 underline-offset-4 hover:text-white"
@@ -342,14 +358,21 @@ export default function ContactPage() {
 
               <button
                 type="submit"
+                disabled={sending}
                 className="group mt-7 inline-flex h-12 w-full items-center justify-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-fuchsia-500 px-6 text-xs font-bold uppercase tracking-[0.13em] text-white shadow-[0_0_28px_rgba(59,130,246,0.25)] transition-all duration-300 hover:scale-[1.01] hover:shadow-[0_0_38px_rgba(217,70,239,0.4)] sm:w-auto sm:px-10"
               >
-                <span>Send Message</span>
+                <span>{sending ? "Sending…" : "Send Message"}</span>
                 <PaperPlaneRight
                   size={16}
                   className="transition-transform duration-300 group-hover:translate-x-1"
                 />
               </button>
+
+              {submitError && (
+                <p role="alert" className="mt-3 text-xs leading-5 text-rose-300">
+                  {submitError}
+                </p>
+              )}
 
               <p className="mt-4 text-[11px] leading-5 text-slate-500">
                 By sending this message you agree to be contacted about your

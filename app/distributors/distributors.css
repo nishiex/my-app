@@ -1,0 +1,2 @@
+body:has(.distributors-page) > section { display: none; }
+body:has(.distributors-page) > main { display: block; }
