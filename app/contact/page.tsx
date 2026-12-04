@@ -22,8 +22,8 @@ const CHANNELS = [
   {
     icon: <EnvelopeSimple size={20} weight="duotone" />,
     label: "General Inquiries",
-    value: "hello@arcadelx.com",
-    href: "mailto:hello@arcadelx.com",
+    value: "info@nileegames.com",
+    href: "mailto:info@nileegames.com",
     accent: "cyan" as const,
   },
   {
@@ -228,10 +228,10 @@ export default function ContactPage() {
                 Your message was delivered to the ARCADELX team. If you need us
                 directly, reach us at{" "}
                 <a
-                  href="mailto:hello@arcadelx.com"
+                  href="mailto:info@nileegames.com"
                   className="text-cyan-300 underline decoration-cyan-300/30 underline-offset-4 hover:text-white"
                 >
-                  hello@arcadelx.com
+                  info@nileegames.com
                 </a>
                 . We usually respond within 1–2 business days.
               </p>
@@ -457,7 +457,7 @@ export default function ContactPage() {
               destination.
             </p>
             <a
-              href="mailto:hello@arcadelx.com?subject=ARCADELX%20Partnership%20Inquiry"
+              href="mailto:info@nileegames.com?subject=ARCADELX%20Partnership%20Inquiry"
               className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-cyan-300 transition-colors hover:text-white"
             >
               Become a partner
@@ -491,11 +491,11 @@ export default function ContactPage() {
             you as soon as possible.
           </p>
           <a
-            href="mailto:hello@arcadelx.com"
+            href="mailto:info@nileegames.com"
             className="mt-6 inline-flex items-center gap-2 text-sm text-cyan-300 transition-colors hover:text-white"
           >
             <EnvelopeSimple size={18} weight="duotone" />
-            hello@arcadelx.com
+            info@nileegames.com
           </a>
         </div>
       </section>

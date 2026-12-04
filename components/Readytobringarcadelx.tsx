@@ -186,7 +186,7 @@ export default function ReadyToBringArcadeLX() {
               </a>
 
               <a
-                href="mailto:hello@arcadelx.com?subject=ARCADELX%20Demo%20Request"
+              href="mailto:info@nileegames.com?subject=ARCADELX%20Demo%20Request"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-fuchsia-400/70 px-5 py-3 text-xs font-semibold text-cyan-300 transition-all duration-300 hover:border-cyan-300 hover:bg-cyan-300/[0.05] hover:text-white"
               >
                 Request a Demo

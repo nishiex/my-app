@@ -1,9 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { ArrowRight } from "./Icon";
 
 export default function SiteFooter() {
+  const isDistributorPage = usePathname() === "/distributors";
+  const homeAnchor = (hash: string) => isDistributorPage ? (hash === "#home" ? "/" : `/${hash}`) : hash;
   return (
     <footer
       id="support"
@@ -25,7 +28,7 @@ export default function SiteFooter() {
           {/* Brand */}
           <div>
             <a
-              href="#home"
+              href={homeAnchor("#home")}
               aria-label="ArcadeLX home"
               className="inline-flex"
             >
@@ -45,10 +48,10 @@ export default function SiteFooter() {
             </p>
 
             <a
-              href="mailto:hello@arcadelx.com"
+              href="mailto:info@nileegames.com"
               className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-cyan-300 transition-colors duration-200 hover:text-white"
             >
-              hello@arcadelx.com
+              info@nileegames.com
                 <ArrowRight
                   size={14}
                   className="transition-transform duration-200 group-hover:translate-x-1"
@@ -64,28 +67,28 @@ export default function SiteFooter() {
 
             <nav className="flex flex-col gap-1" aria-label="Quick links">
               <a
-                href="#home"
+                href={homeAnchor("#home")}
                 className="group flex items-center gap-2 py-1.5 text-sm text-slate-400 transition-colors hover:text-white"
               >
                 Home
               </a>
 
               <a
-                href="#about"
+                href={homeAnchor("#about")}
                 className="group flex items-center gap-2 py-1.5 text-sm text-slate-400 transition-colors hover:text-white"
               >
                 About us
               </a>
 
               <a
-                href="#games"
+                href={homeAnchor("#games")}
                 className="group flex items-center gap-2 py-1.5 text-sm text-slate-400 transition-colors hover:text-white"
               >
                 Games
               </a>
 
               <a
-                href="#gallery"
+                href={homeAnchor("#gallery")}
                 className="group flex items-center gap-2 py-1.5 text-sm text-slate-400 transition-colors hover:text-white"
               >
                 Gallery
