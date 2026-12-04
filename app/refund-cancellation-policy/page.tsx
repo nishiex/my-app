@@ -766,9 +766,9 @@ export default function RefundPolicyPage() {
 
               <a
                 className="mt-1 inline-flex text-lg font-semibold text-cyan-300 transition-colors hover:text-white"
-                href="mailto:info@nileegames.com"
+                href="mailto:info@arcadelx.games"
               >
-                info@nileegames.com
+                info@arcadelx.games
               </a>
 
               <p className="mt-7 text-sm font-medium text-slate-200">
@@ -878,9 +878,9 @@ export default function RefundPolicyPage() {
               Nilee Games directly at{" "}
               <a
                 className="font-medium text-cyan-300 underline decoration-cyan-300/30 underline-offset-4 transition-colors hover:text-white"
-                href="mailto:info@nileegames.com"
+                href="mailto:info@arcadelx.games"
               >
-                info@nileegames.com
+                info@arcadelx.games
               </a>{" "}
               before initiating a chargeback or payment dispute through your
               bank or payment provider.
@@ -1028,9 +1028,9 @@ export default function RefundPolicyPage() {
               Games at{" "}
               <a
                 className="font-medium text-cyan-300 underline decoration-cyan-300/30 underline-offset-4 transition-colors hover:text-white"
-                href="mailto:info@nileegames.com"
+                href="mailto:info@arcadelx.games"
               >
-                info@nileegames.com
+                info@arcadelx.games
               </a>
               .
             </p>

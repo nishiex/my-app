@@ -48,10 +48,10 @@ export default function SiteFooter() {
             </p>
 
             <a
-              href="mailto:info@nileegames.com"
+              href="mailto:info@arcadelx.games"
               className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-cyan-300 transition-colors duration-200 hover:text-white"
             >
-              info@nileegames.com
+              info@arcadelx.games
                 <ArrowRight
                   size={14}
                   className="transition-transform duration-200 group-hover:translate-x-1"

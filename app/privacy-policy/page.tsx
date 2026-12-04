@@ -1183,9 +1183,9 @@ export default function PrivacyPolicyPage() {
 
               <a
                 className="mt-1 inline-flex text-lg font-semibold text-cyan-300 transition-colors hover:text-white"
-                href="mailto:info@nileegames.com"
+                href="mailto:info@arcadelx.games"
               >
-                info@nileegames.com
+                info@arcadelx.games
               </a>
 
               <p className="mt-6 text-sm leading-7 text-slate-300">
@@ -1246,9 +1246,9 @@ export default function PrivacyPolicyPage() {
 
               <a
                 className="mt-5 inline-flex text-lg font-semibold text-cyan-300 transition-colors hover:text-white"
-                href="mailto:info@nileegames.com"
+                href="mailto:info@arcadelx.games"
               >
-                info@nileegames.com
+                info@arcadelx.games
               </a>
 
               <p className="mt-5 text-sm leading-7 text-slate-400">
@@ -1310,9 +1310,9 @@ export default function PrivacyPolicyPage() {
               Games at{" "}
               <a
                 className="font-medium text-cyan-300 underline decoration-cyan-300/30 underline-offset-4 transition-colors hover:text-white"
-                href="mailto:info@nileegames.com"
+                href="mailto:info@arcadelx.games"
               >
-                info@nileegames.com
+                info@arcadelx.games
               </a>
               .
             </p>

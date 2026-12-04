@@ -337,7 +337,7 @@ export default function TermsPage() {
                   Transaction verification may be carried out before an eligible refund is
                   processed. Approved refunds are normally returned to the original payment method.
                 </p>
-                <p>Contact: <a href="mailto:info@nileegames.com" className="text-cyan-300 underline decoration-cyan-300/30 underline-offset-4 hover:text-white">info@nileegames.com</a></p>
+                <p>Contact: <a href="mailto:info@arcadelx.games" className="text-cyan-300 underline decoration-cyan-300/30 underline-offset-4 hover:text-white">info@arcadelx.games</a></p>
               </div>
               <div className="rounded-2xl border border-fuchsia-400/15 bg-fuchsia-400/[0.025] p-6">
                 <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Refund Rules</p>
@@ -366,8 +366,8 @@ export default function TermsPage() {
               <EnvelopeSimple size={28} weight="duotone" className="shrink-0 text-cyan-300" />
               <div>
                 <p className="text-xs uppercase tracking-[0.14em] text-slate-500">Refund &amp; Transaction Support</p>
-                <a href="mailto:info@nileegames.com" className="mt-1 inline-flex items-center gap-2 text-sm text-cyan-300 transition-colors hover:text-white">
-                  info@nileegames.com
+                <a href="mailto:info@arcadelx.games" className="mt-1 inline-flex items-center gap-2 text-sm text-cyan-300 transition-colors hover:text-white">
+                  info@arcadelx.games
                 </a>
               </div>
             </div>
@@ -856,9 +856,9 @@ export default function TermsPage() {
         <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-400 md:text-base">
           If you have any questions regarding these Terms &amp; Conditions, please contact us:
         </p>
-        <a href="mailto:info@nileegames.com" className="mt-5 inline-flex items-center gap-2 text-sm text-cyan-300 transition-colors hover:text-white">
+        <a href="mailto:info@arcadelx.games" className="mt-5 inline-flex items-center gap-2 text-sm text-cyan-300 transition-colors hover:text-white">
           <EnvelopeSimple size={18} weight="duotone" />
-          info@nileegames.com
+          info@arcadelx.games
         </a>
       </div>
 

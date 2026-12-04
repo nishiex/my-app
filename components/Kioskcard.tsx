@@ -516,7 +516,7 @@ export default function Hero() {
             "
           >
             <a
-              href="mailto:info@nileegames.com"
+              href="mailto:info@arcadelx.games"
               className="
                 group
                 inline-flex

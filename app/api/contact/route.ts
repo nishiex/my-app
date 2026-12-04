@@ -16,6 +16,47 @@ const submissionSchema = z.object({
 
 const rateLimits = new Map<string, { count: number; expires: number }>();
 const processed = new Map<string, number>();
+const hostingerApiBaseUrl = "https://api.mail.hostinger.com";
+
+type HostingerAccountResponse = {
+  data?: {
+    mailboxes?: Array<{ resourceId?: string; address?: string }>;
+  };
+};
+
+type HostingerErrorResponse = {
+  error?: string;
+  code?: string;
+};
+
+let mailboxResourceIdCache: { sender: string; resourceId: string; expires: number } | null = null;
+
+async function resolveMailboxResourceId(token: string, sender: string) {
+  const configuredResourceId = process.env.HOSTINGER_MAILBOX_RESOURCE_ID?.trim();
+  if (configuredResourceId) return configuredResourceId;
+
+  if (mailboxResourceIdCache && mailboxResourceIdCache.expires > Date.now() && mailboxResourceIdCache.sender === sender) {
+    return mailboxResourceIdCache.resourceId;
+  }
+
+  const response = await fetch(`${hostingerApiBaseUrl}/api/v1/me`, {
+    headers: { Authorization: `Bearer ${token}` },
+    signal: AbortSignal.timeout(12_000),
+    cache: "no-store",
+  });
+  const payload = (await response.json().catch(() => null)) as HostingerAccountResponse | HostingerErrorResponse | null;
+  if (!response.ok) {
+    const error = payload as HostingerErrorResponse | null;
+    throw new Error(`Hostinger account lookup failed (${response.status}${error?.code ? ` ${error.code}` : ""})`);
+  }
+
+  const mailboxes = (payload as HostingerAccountResponse | null)?.data?.mailboxes ?? [];
+  const mailbox = mailboxes.find((item) => item.address?.toLowerCase() === sender.toLowerCase());
+  if (!mailbox?.resourceId) throw new Error(`Hostinger mailbox not found for ${sender}`);
+
+  mailboxResourceIdCache = { sender, resourceId: mailbox.resourceId, expires: Date.now() + 10 * 60_000 };
+  return mailbox.resourceId;
+}
 
 export async function POST(request: NextRequest) {
   if (request.headers.get("origin") && request.headers.get("origin") !== request.nextUrl.origin) {
@@ -46,39 +87,37 @@ export async function POST(request: NextRequest) {
   const submissionId = createHash("sha256").update(`${ip}:${token}`).digest("hex");
   if (processed.has(submissionId)) return NextResponse.json({ ok: true, duplicate: true });
 
-  const apiKey = process.env.MJ_APIKEY_PUBLIC || process.env.MAILJET_API_KEY;
-  const apiSecret = process.env.MJ_APIKEY_PRIVATE || process.env.MAILJET_SECRET_KEY;
-  const recipientConfig = process.env.CONTACT_TO_EMAIL || process.env.MAILJET_CONTACT_EMAIL || "info@nileegames.com,anandjha20@gmail.com";
+  const hostingerToken = process.env.ARCADELX_AUTOMATION_TOKEN || process.env.ArcadeLX_Automation_Token || process.env.HOSTINGER_MAIL_API_TOKEN;
+  const sender = process.env.HOSTINGER_MAIL_FROM || process.env.CONTACT_FROM_EMAIL || "info@arcadelx.games";
+  const recipientConfig = process.env.HOSTINGER_MAIL_TO || process.env.CONTACT_TO_EMAIL || sender;
   const recipients = recipientConfig.split(",").map((email) => email.trim()).filter(Boolean);
-  const sender = process.env.CONTACT_FROM_EMAIL || process.env.MAILJET_SENDER_EMAIL || "info@nileegames.com";
-  if (!apiKey || !apiSecret || !recipients.length || !sender) return NextResponse.json({ error: "Contact delivery is temporarily unavailable. Please email info@nileegames.com." }, { status: 503 });
+  if (!hostingerToken || !recipients.length || !sender) return NextResponse.json({ error: `Contact delivery is temporarily unavailable. Please email ${sender}.` }, { status: 503 });
 
   limit.count++;
   rateLimits.set(ip, limit);
   try {
-    const response = await fetch("https://api.mailjet.com/v3.1/send", {
+    const mailboxResourceId = await resolveMailboxResourceId(hostingerToken, sender);
+    const response = await fetch(`${hostingerApiBaseUrl}/api/v1/mailboxes/${encodeURIComponent(mailboxResourceId)}/send`, {
       method: "POST",
-      headers: { Authorization: `Basic ${Buffer.from(`${apiKey}:${apiSecret}`).toString("base64")}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ Messages: [{
-        From: { Email: sender, Name: "ArcadeLX Website" },
-        To: recipients.map((email) => ({ Email: email })),
-        ReplyTo: { Email: data.email, Name: data.name },
-        Subject: `ArcadeLX Contact Inquiry - ${data.inquiry}`,
-        TextPart: `Full Name: ${data.name}\nEmail Address: ${data.email}\nPhone Number: ${data.phone || "Not provided"}\nInquiry Type: ${data.inquiry}\n\nMessage:\n${data.message}`,
-      }] }),
+      headers: { Authorization: `Bearer ${hostingerToken}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        to: recipients,
+        displayName: "ArcadeLX Website",
+        subject: `ArcadeLX Contact Inquiry - ${data.inquiry}`,
+        text: `Full Name: ${data.name}\nEmail Address: ${data.email}\nPhone Number: ${data.phone || "Not provided"}\nReply-To: ${data.email}\nInquiry Type: ${data.inquiry}\n\nMessage:\n${data.message}`,
+      }),
       signal: AbortSignal.timeout(12_000),
       cache: "no-store",
     });
-    const payload: unknown = await response.json().catch(() => null);
-    const result = payload as { Messages?: Array<{ Status?: string; Errors?: unknown[] }> } | null;
-    if (!response.ok || result?.Messages?.[0]?.Status !== "success") {
-      console.error("Mailjet contact delivery failed", { status: response.status, messageErrors: result?.Messages?.[0]?.Errors });
-      return NextResponse.json({ error: "We couldn't deliver your message right now. Please try again or email info@nileegames.com." }, { status: 502 });
+    const payload = (await response.json().catch(() => null)) as HostingerErrorResponse | null;
+    if (!response.ok) {
+      console.error("Hostinger contact delivery failed", { status: response.status, code: payload?.code, message: payload?.error });
+      return NextResponse.json({ error: "We couldn't deliver your message right now. Please try again or email info@arcadelx.games." }, { status: 502 });
     }
     processed.set(submissionId, Date.now() + 10 * 60_000);
     return NextResponse.json({ ok: true });
   } catch (error) {
-    console.error("Mailjet contact request failed", error instanceof Error ? { name: error.name, message: error.message } : { message: "Unknown delivery error" });
-    return NextResponse.json({ error: "We couldn't deliver your message right now. Please try again or email info@nileegames.com." }, { status: 502 });
+    console.error("Hostinger contact request failed", error instanceof Error ? { name: error.name, message: error.message } : { message: "Unknown delivery error" });
+    return NextResponse.json({ error: "We couldn't deliver your message right now. Please try again or email info@arcadelx.games." }, { status: 502 });
   }
 }
