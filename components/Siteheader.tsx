@@ -1,17 +1,21 @@
 ﻿"use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Play, Pulse, UsersThree, Cube, Plug } from "./Icon";
+import { usePathname } from "next/navigation";
 
 const links = [
-  { label: "About", href: "#about" },
-  { label: "Games", href: "#games" },
+  { label: "Home", href: "/" },
+  { label: "Events", href: "/events/" },
+  { label: "Location Partners", href: "/location-partners/" },
+  { label: "Corporates", href: "/corporates/" },
+  { label: "Real Estate", href: "/real-estate/" },
   { label: "Contact", href: "/contact" },
-  { label: "Support", href: "#support" },
 ];
 
 export default function SiteHeader() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
@@ -30,7 +34,7 @@ export default function SiteHeader() {
 
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
           {/* Brand */}
-          <a
+          <Link
             href="/"
             className="group flex shrink-0 items-center"
             aria-label="ArcadeLX home"
@@ -43,7 +47,7 @@ export default function SiteHeader() {
               height={40}
               priority
             />
-          </a>
+          </Link>
 
           {/* Desktop navigation */}
           <nav
@@ -51,7 +55,8 @@ export default function SiteHeader() {
             aria-label="Primary navigation"
           >
             {links.map((link) => {
-              const isHome = link.label === "Home";
+              const isHome = link.href === "/" && pathname === "/";
+              const isCurrent = link.href !== "/" && pathname.startsWith(link.href.replace(/\/$/, ""));
 
               return (
                 <a
@@ -61,7 +66,7 @@ export default function SiteHeader() {
                     "group relative py-2",
                     "text-[11px] uppercase tracking-[0.16em]",
                     "transition-colors duration-200",
-                    isHome
+                    isHome || isCurrent
                       ? "text-cyan-300"
                       : "text-slate-400 hover:text-white",
                   ].join(" ")}
@@ -73,7 +78,7 @@ export default function SiteHeader() {
                       "absolute inset-x-0 bottom-0 h-px origin-left",
                       "bg-gradient-to-r from-cyan-300 to-fuchsia-400",
                       "transition-transform duration-300",
-                      isHome
+                        isHome || isCurrent
                         ? "scale-x-100"
                         : "scale-x-0 group-hover:scale-x-100",
                     ].join(" ")}
@@ -136,7 +141,8 @@ export default function SiteHeader() {
           >
             <div className="flex flex-col">
               {links.map((link) => {
-                const isHome = link.label === "Home";
+                const isHome = link.href === "/" && pathname === "/";
+                const isCurrent = link.href !== "/" && pathname.startsWith(link.href.replace(/\/$/, ""));
 
                 return (
                   <a
@@ -148,7 +154,7 @@ export default function SiteHeader() {
                       "border-b border-white/[0.05]",
                       "py-4 text-sm uppercase tracking-[0.12em]",
                       "transition-colors duration-200",
-                      isHome
+                      isHome || isCurrent
                         ? "text-cyan-300"
                         : "text-slate-300 hover:text-white",
                     ].join(" ")}
