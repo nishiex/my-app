@@ -24,7 +24,6 @@ import {
 } from "@/lib/landing/content";
 import {
   CTA,
-  Navigation,
   VideoShowcase,
   LeadForm,
   Consent,
@@ -485,7 +484,6 @@ export default function LandingPage({ slug }: { slug: Slug }) {
       <a className={styles.skip} href="#landing-content">
         Skip to content
       </a>
-      <Navigation config={c} />
       <div id="landing-content">
         <section className={styles.hero}>
           <div className={styles.heroBackdrop}>
