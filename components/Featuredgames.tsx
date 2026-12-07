@@ -23,32 +23,32 @@ const GAMES: Game[] = [
     image: "/images/games/lost-temple.png",
   },
   {
-    title: "Basketball Hoops",
+    title: "Beat Tap Revenge",
     category: "Sports",
     image: "/images/games/basketball-hoops.png",
   },
   {
-    title: "Football Strike",
+    title: "Knockout Boxing",
     category: "Sports",
     image: "/images/games/football-strike.png",
   },
   {
-    title: "Racing Challenge",
+    title: "Nitro Strike",
     category: "Racing",
     image: "/images/games/racing-challenge.png",
   },
   {
-    title: "Fruit Ninja",
+    title: "Fruit Slash",
     category: "Arcade",
     image: "/images/games/fruit-ninja.png",
   },
   {
-    title: "Dance Beat",
+    title: "Rhythm Slash",
     category: "Fitness",
     image: "/images/games/dance-beat.png",
   },
   {
-    title: "Neon Runner",
+    title: "Jump Heroes",
     category: "Arcade",
     image: "/images/games/neon-runner.png",
   },

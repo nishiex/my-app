@@ -8,25 +8,8 @@ import "swiper/css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronLeft, ChevronRight } from "../Icon";
+import { ARCADELX_GAMES as GAMES } from "../../lib/games";
 
-type Game = { id: number; title: string; category: string; video: string };
-const GAMES: Game[] = [
-  { id: 1, title: "Brick Breaker", category: "Arcade", video: "/images/videos/Brick breaker.webm" },
-  { id: 2, title: "Boxing", category: "Sports", video: "/images/videos/Boxing.webm" },
-  { id: 3, title: "Benny Sweet Jump", category: "Arcade", video: "/images/videos/Benny sweet jump-1.webm" },
-  { id: 4, title: "Beat Tap Revenge", category: "Rhythm", video: "/images/videos/Beat tap revenge.webm" },
-  { id: 5, title: "Jump Heroes", category: "Arcade", video: "/images/videos/Jump heros.webm" },
-  { id: 6, title: "Fruit Slash", category: "Arcade", video: "/images/videos/Fruit slash.webm" },
-  { id: 7, title: "The Lost Temple", category: "Adventure", video: "/images/videos/The lost temple.webm" },
-  { id: 8, title: "Downhill Riders", category: "Racing", video: "/images/videos/Downhill riders.webm" },
-  { id: 9, title: "Dino Dash", category: "Arcade", video: "/images/videos/Dino dash.webm" },
-  { id: 10, title: "Circus", category: "Family", video: "/images/videos/Circus.webm" },
-  { id: 11, title: "Cannon Blitz", category: "Action", video: "/images/videos/Canon blitzz.webm" },
-  { id: 12, title: "Table Tennis", category: "Sports", video: "/images/videos/Table tennis.webm" },
-  { id: 13, title: "Rhythm Slash", category: "Fitness", video: "/images/videos/rhythm slash.webm" },
-  { id: 14, title: "Nitro Strike", category: "Racing", video: "/images/videos/Nitro strike.webm" },
-  { id: 15, title: "Swim Racers", category: "Racing", video: "/images/videos/Swim racers.webm" },
-];
 const ACCENTS: Record<string, string> = { Arcade: "#49e8ff", Sports: "#8b9cff", Rhythm: "#d58cff", Adventure: "#ffc66e", Racing: "#ff8d67", Family: "#ffd66e", Action: "#ff6e9d", Fitness: "#77edbd" };
 
 export default function FeaturedGames() {

@@ -149,28 +149,7 @@ function VenueGrid({ slug }: { slug: Slug }) {
 }
 function Portfolio({ slug }: { slug: Slug }) {
   const event = slug === "events";
-  const list = event
-    ? [
-        solutions[0],
-        {
-          title: "Interactive shooting",
-          text: "Immersive target challenges for friendly competition.",
-        },
-        {
-          title: "Interactive archery",
-          text: "Skill-based play with digital targets and scoring.",
-        },
-        {
-          title: "Interactive football",
-          text: "Bring the energy of the pitch to your event.",
-        },
-        {
-          title: "Interactive cricket",
-          text: "Batting challenges for an engaged audience.",
-        },
-        solutions[5],
-      ]
-    : solutions;
+  const list = solutions;
   return (
     <section className={styles.section} id="solutions">
       <Heading
