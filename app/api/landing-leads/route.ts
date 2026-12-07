@@ -3,12 +3,13 @@ import { createHash } from 'node:crypto';
 import { leadSchema } from '@/lib/landing/schema';
 import { configs } from '@/lib/landing/content';
 import { POST as deliverEmail } from '../contact/route';
+import { isAllowedRequestOrigin } from '../request-origin';
 export const runtime='nodejs';
 const attempts=new Map<string,{count:number;expires:number}>();
 const delivered=new Map<string,number>();
 const pending=new Set<string>();
 export async function POST(request:NextRequest){
- if(request.headers.get('origin')!==request.nextUrl.origin)return NextResponse.json({error:'Invalid request origin.'},{status:403});
+ if(!isAllowedRequestOrigin(request))return NextResponse.json({error:'Invalid request origin.'},{status:403});
  if(!request.headers.get('content-type')?.startsWith('application/json'))return NextResponse.json({error:'Expected JSON form data.'},{status:415});
  const now=Date.now();for(const [key,value] of attempts)if(value.expires<now)attempts.delete(key);for(const [key,value] of delivered)if(value<now)delivered.delete(key);
  // Configure your reverse proxy to overwrite X-Forwarded-For. Limits are per Node process.

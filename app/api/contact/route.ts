@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { isAllowedRequestOrigin } from "../request-origin";
 
 export const runtime = "nodejs";
 
@@ -59,7 +60,7 @@ async function resolveMailboxResourceId(token: string, sender: string) {
 }
 
 export async function POST(request: NextRequest) {
-  if (request.headers.get("origin") && request.headers.get("origin") !== request.nextUrl.origin) {
+  if (request.headers.get("origin") && !isAllowedRequestOrigin(request)) {
     return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
   }
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
