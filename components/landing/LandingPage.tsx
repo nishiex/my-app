@@ -14,6 +14,11 @@ import {
   ShieldCheck,
   Palette,
   Ruler,
+  ArrowUpRight,
+  Building2,
+  CalendarClock,
+  CircleCheck,
+  Play,
 } from "lucide-react";
 import {
   configs,
@@ -21,6 +26,7 @@ import {
   operations,
   type Item,
   type Slug,
+  type LandingConfig,
 } from "@/lib/landing/content";
 import {
   CTA,
@@ -473,6 +479,197 @@ function EstateExtras() {
     </>
   );
 }
+
+function StandardHero({ c, slug }: { c: LandingConfig; slug: Slug }) {
+  return (
+    <section className={styles.hero} aria-label={`${c.audience} hero`}>
+      <div className={styles.heroBackdrop}>
+        <Image src={c.hero} alt="" fill priority sizes="100vw" />
+      </div>
+      <div className={styles.heroInner}>
+        <div className={styles.heroCopy}>
+          <span className={styles.eyebrow}>
+            <span className={styles.spark}>✦</span> {c.audience}
+          </span>
+          <h1>
+            {c.title}
+            <br />
+            <span>{c.highlight}</span>
+          </h1>
+          <p>{c.description}</p>
+          <div className={styles.heroActions}>
+            <CTA source={slug}>{c.cta}</CTA>
+            <CTA source={slug} href={`#${c.secondaryTarget}`} secondary>
+              {c.secondary}
+            </CTA>
+          </div>
+          <div className={styles.heroProof}>
+            <ShieldCheck size={18} />
+            <span>By Nilee Games &amp; Future Technologies Pvt. Ltd.</span>
+          </div>
+        </div>
+        <div className={styles.heroProduct}>
+          <div className={styles.halo} />
+          <Image
+            src="/gallery/firstimage.png"
+            alt="ARCADELX motion gaming kiosk"
+            width={500}
+            height={820}
+            priority
+            sizes="(max-width:700px) 65vw, 35vw"
+          />
+          <div className={styles.floatingTag}>
+            <Gamepad2 />
+            <span>
+              Step in.
+              <br />
+              <strong>Play beyond ordinary.</strong>
+            </span>
+          </div>
+          <small>Illustrative venue · actual product render</small>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function EventsHero({ c, slug }: { c: LandingConfig; slug: Slug }) {
+  return (
+    <section className={`${styles.hero} ${styles.heroEvents}`} aria-label="ARCADELX event solutions">
+      <div className={styles.eventsBackdrop} aria-hidden="true">
+        <Image src={c.hero} alt="" fill priority sizes="100vw" />
+        <div className={styles.eventsNoise} />
+        <div className={`${styles.eventsLight} ${styles.eventsLightOne}`} />
+        <div className={`${styles.eventsLight} ${styles.eventsLightTwo}`} />
+      </div>
+      <div className={styles.eventsTopline}>
+        <span>ARCADELX / LIVE ACTIVATIONS</span>
+        <span className={styles.eventsToplinePulse}><i /> Booking now · 2026</span>
+      </div>
+      <div className={styles.eventsInner}>
+        <div className={styles.eventsCopy}>
+          <span className={styles.eventsEyebrow}>
+            <span className={styles.eventsEyebrowDot} /> {c.audience}
+            <b>01</b>
+          </span>
+          <h1>
+            {c.title}
+            <span>{c.highlight}</span>
+          </h1>
+          <p>{c.description}</p>
+          <div className={styles.heroActions}>
+            <CTA source={slug}>{c.cta}</CTA>
+            <CTA source={slug} href={`#${c.secondaryTarget}`} secondary>
+              {c.secondary}
+            </CTA>
+          </div>
+          <div className={styles.eventsProof}>
+            <span><ShieldCheck size={16} /> Managed setup &amp; support</span>
+            <span><Users size={16} /> Built for crowds</span>
+          </div>
+        </div>
+        <div className={styles.eventsOrbit} aria-hidden="true">
+          <div className={styles.eventsOrbitRing} />
+          <div className={styles.eventsOrbitRingInner} />
+          <div className={styles.eventsKiosk}>
+            <Image src="/gallery/firstimage.png" alt="" width={460} height={760} priority sizes="(max-width: 760px) 62vw, 28vw" />
+          </div>
+          <div className={`${styles.eventsOrbitCard} ${styles.eventsOrbitCardTop}`}>
+            <Zap size={17} />
+            <span><strong>High participation</strong><small>Make the crowd move</small></span>
+          </div>
+          <div className={`${styles.eventsOrbitCard} ${styles.eventsOrbitCardBottom}`}>
+            <Trophy size={17} />
+            <span><strong>Friendly competition</strong><small>Moments worth sharing</small></span>
+          </div>
+          <div className={styles.eventsOrbitPlay}><Play size={15} fill="currentColor" /></div>
+        </div>
+      </div>
+      <div className={styles.eventsTicker} aria-hidden="true">
+        <span>PLAY TOGETHER</span><i /> <span>MOVE THE ROOM</span><i /> <span>MAKE IT MEMORABLE</span><i /> <span>PLAY TOGETHER</span>
+      </div>
+    </section>
+  );
+}
+
+function CorporateHero({ c, slug }: { c: LandingConfig; slug: Slug }) {
+  return (
+    <section className={`${styles.hero} ${styles.heroCorporate}`} aria-label="ARCADELX corporate workplace solutions">
+      <div className={styles.corporateGrid} aria-hidden="true" />
+      <div className={styles.corporateInner}>
+        <div className={styles.corporateHeader}>
+          <span className={styles.corporateEyebrow}><Building2 size={15} /> {c.audience}<b>WORKPLACE / 01</b></span>
+          <h1>
+            <span>{c.title}</span>
+            <em>{c.highlight}</em>
+          </h1>
+          <p>{c.description}</p>
+          <div className={styles.heroActions}>
+            <CTA source={slug}>{c.cta}</CTA>
+            <CTA source={slug} href={`#${c.secondaryTarget}`} secondary>
+              {c.secondary}
+            </CTA>
+          </div>
+        </div>
+        <div className={styles.corporateStage}>
+          <Image src={c.hero} alt="" fill priority sizes="(max-width:760px) 100vw, 1120px" />
+          <div className={styles.corporateStageShade} />
+          <div className={styles.corporateStageLabel}><span>ARCADELX / OFFICE EDITION</span><span>01—06</span></div>
+          <div className={styles.corporateKiosk}>
+            <Image src="/gallery/firstimage.png" alt="ARCADELX workplace gaming kiosk" width={300} height={500} priority sizes="(max-width:760px) 42vw, 220px" />
+          </div>
+          <div className={styles.corporateSignal}>
+            <CircleCheck size={17} />
+            <span><strong>Designed for real teams</strong><small>Active breaks · shared wins · managed support</small></span>
+          </div>
+          <div className={styles.corporateStagePlay}><Play size={14} fill="currentColor" /><span>See the experience</span></div>
+        </div>
+        <div className={styles.corporateMetrics}>
+          <div><CalendarClock size={18} /><span><strong>Fresh every quarter</strong><small>Rotational game content</small></span></div>
+          <div><Users size={18} /><span><strong>Built for teams</strong><small>Low-friction, shared play</small></span></div>
+          <div><Headphones size={18} /><span><strong>Always supported</strong><small>Managed technical care</small></span></div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function RealEstateHero({ c, slug }: { c: LandingConfig; slug: Slug }) {
+  return (
+    <section className={`${styles.hero} ${styles.heroEstate}`} aria-label="ARCADELX real estate solutions">
+      <div className={styles.estateHeroRule} />
+      <div className={styles.estateHeroLayout}>
+        <div className={styles.estateHeroCopy}>
+          <div className={styles.estateHeroKicker}><span>ARCADELX / REAL ESTATE</span><b>01 — 04</b></div>
+          <span className={styles.estateHeroEyebrow}>{c.audience}</span>
+          <h1>
+            {c.title}
+            <span>{c.highlight}</span>
+          </h1>
+          <p>{c.description}</p>
+          <div className={styles.heroActions}>
+            <CTA source={slug}>{c.cta}</CTA>
+            <CTA source={slug} href={`#${c.secondaryTarget}`} secondary>
+              {c.secondary}
+            </CTA>
+          </div>
+          <div className={styles.estateHeroNote}><ShieldCheck size={16} /><span>From concept planning to installation, one considered partner.</span></div>
+        </div>
+        <figure className={styles.estateHeroMedia}>
+          <Image src={c.hero} alt="Premium ARCADELX gaming destination in a residential development" fill priority sizes="(max-width:760px) 100vw, 52vw" />
+          <div className={styles.estateHeroMediaShade} />
+          <div className={styles.estateHeroMediaIndex}>A / 01</div>
+          <figcaption>Illustrative amenity environment</figcaption>
+          <div className={styles.estateHeroInset}>
+            <Ruler size={18} />
+            <span><strong>Designed around your space</strong><small>Luxury clubhouse · sales gallery · family lounge</small></span>
+          </div>
+        </figure>
+      </div>
+      <div className={styles.estateHeroFooter}><span>SPATIAL EXPERIENCE / 2026</span><span>Premium gaming destinations for modern developments <ArrowUpRight size={15} /></span></div>
+    </section>
+  );
+}
 export default function LandingPage({ slug }: { slug: Slug }) {
   const c = configs[slug];
   const estate = slug === "real-estate";
@@ -485,54 +682,15 @@ export default function LandingPage({ slug }: { slug: Slug }) {
         Skip to content
       </a>
       <div id="landing-content">
-        <section className={styles.hero}>
-          <div className={styles.heroBackdrop}>
-            <Image src={c.hero} alt="" fill priority sizes="100vw" />
-          </div>
-          <div className={styles.heroInner}>
-            <div className={styles.heroCopy}>
-              <span className={styles.eyebrow}>
-                <span className={styles.spark}>✦</span> {c.audience}
-              </span>
-              <h1>
-                {c.title}
-                <br />
-                <span>{c.highlight}</span>
-              </h1>
-              <p>{c.description}</p>
-              <div className={styles.heroActions}>
-                <CTA source={slug}>{c.cta}</CTA>
-                <CTA source={slug} href={`#${c.secondaryTarget}`} secondary>
-                  {c.secondary}
-                </CTA>
-              </div>
-              <div className={styles.heroProof}>
-                <ShieldCheck size={18} />
-                <span>By Nilee Games & Future Technologies Pvt. Ltd.</span>
-              </div>
-            </div>
-            <div className={styles.heroProduct}>
-              <div className={styles.halo} />
-              <Image
-                src="/gallery/firstimage.png"
-                alt="ARCADELX motion gaming kiosk"
-                width={500}
-                height={820}
-                priority
-                sizes="(max-width:700px) 65vw, 35vw"
-              />
-              <div className={styles.floatingTag}>
-                <Gamepad2 />
-                <span>
-                  Step in.
-                  <br />
-                  <strong>Play beyond ordinary.</strong>
-                </span>
-              </div>
-              <small>Illustrative venue · actual product render</small>
-            </div>
-          </div>
-        </section>
+        {slug === "events" ? (
+          <EventsHero c={c} slug={slug} />
+        ) : slug === "corporates" ? (
+          <CorporateHero c={c} slug={slug} />
+        ) : slug === "real-estate" ? (
+          <RealEstateHero c={c} slug={slug} />
+        ) : (
+          <StandardHero c={c} slug={slug} />
+        )}
         <div className={styles.strip}>
           {c.features.map((feature, i) => {
             const Icon = icons[i];
