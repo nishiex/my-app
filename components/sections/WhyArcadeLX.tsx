@@ -428,7 +428,7 @@ export default function WhyArcadeLX() {
 
                 onMouseLeave={handleCtaLeave}
 
-                href="#quote"
+                href="#contact"
 
                 className="inline-flex w-fit items-center gap-1.5 rounded-full bg-gradient-to-r from-cyan-400 to-fuchsia-500 px-4 py-1.5 text-xs font-semibold text-white transition-shadow hover:shadow-[0_0_15px_rgba(217,70,239,0.6)] sm:text-sm"
 
