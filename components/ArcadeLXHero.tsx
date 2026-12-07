@@ -37,14 +37,12 @@ export default function ArcadeLXHero() {
       });
 
       tl.from(".arcade-eyebrow", {
-        opacity: 0,
         y: 25,
         duration: 0.7,
       })
         .from(
           ".arcade-title-line",
           {
-            opacity: 0,
             y: 45,
             duration: 0.8,
             stagger: 0.12,
@@ -54,7 +52,6 @@ export default function ArcadeLXHero() {
         .from(
           ".arcade-description",
           {
-            opacity: 0,
             y: 25,
             duration: 0.7,
           },
@@ -63,7 +60,6 @@ export default function ArcadeLXHero() {
         .from(
           ".arcade-actions",
           {
-            opacity: 0,
             y: 20,
             duration: 0.6,
           },
@@ -72,7 +68,6 @@ export default function ArcadeLXHero() {
         .from(
           kioskRef.current,
           {
-            opacity: 0,
             scale: 0.9,
             y: 35,
             duration: 1.1,
@@ -82,7 +77,6 @@ export default function ArcadeLXHero() {
         .from(
           ".arcade-feature",
           {
-            opacity: 0,
             y: 20,
             duration: 0.5,
             stagger: 0.12,

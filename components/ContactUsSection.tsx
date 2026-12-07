@@ -31,7 +31,7 @@ export default function ContactUsSection() {
     gsap.registerPlugin(ScrollTrigger);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ctx = gsap.context(() => {
-      if (!reduce) gsap.from("[data-contact-item]", { y: 24, opacity: 0, duration: 0.65, stagger: 0.08, ease: "power3.out", scrollTrigger: { trigger: root.current, start: "top 82%", once: true } });
+      if (!reduce) gsap.from("[data-contact-item]", { y: 24, duration: 0.65, stagger: 0.08, ease: "power3.out", scrollTrigger: { trigger: root.current, start: "top 82%", once: true } });
     }, root);
     return () => ctx.revert();
   }, []);

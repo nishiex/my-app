@@ -35,6 +35,7 @@ export default function FeaturedGames() {
   }, []);
 
   const updateSlide = useCallback((swiper: SwiperType) => {
+    if (!swiper || !Array.isArray(swiper.slides)) return;
     const index = swiper.realIndex;
     activeRef.current = index;
     setActive(index);
