@@ -1,4 +1,4 @@
-.page { --cyan:#00d9ff; --violet:#a855f7; --muted:#a9b6ca; background:#050b18; color:#fff; overflow:hidden; font-family:"Bricolage Grotesque",Arial,sans-serif; scroll-behavior:smooth; }
+.page { --cyan:#00d9ff; --violet:#a855f7; --muted:#a9b6ca; background:#050b18; color:#fff; overflow:clip; font-family:"Bricolage Grotesque",Arial,sans-serif; scroll-behavior:smooth; }
 .page * { box-sizing:border-box; }
 .page section[id] { scroll-margin-top:90px; }
 .container { width:min(100% - 40px, 1280px); margin-inline:auto; }
@@ -98,3 +98,7 @@
 @media(max-width:420px) { .process { grid-template-columns:1fr; }.step { min-height:150px; padding:67px 18px 18px; } }
 @media(max-width:800px) { .revenueLower { grid-template-columns:.75fr 1.25fr; gap:20px; }.revenueBenefits { gap:12px; padding:8px 4px 8px 0; }.revenueBenefit { font-size:13px; } }
 @media(max-width:600px) { .revenueSection { padding:56px 0; }.revenuePanel { padding:24px 18px; border-radius:22px; }.revenueCopy>p:not(.eyebrow) { font-size:14px; }.revenueFlow { grid-template-columns:1fr; gap:9px; margin-top:24px; }.revenueStep { min-height:0; padding:19px; }.revenueStep h3 { margin-top:18px; font-size:15px; }.flowArrow { height:21px; }.flowArrow svg { transform:rotate(90deg); }.revenueLower { grid-template-columns:1fr; gap:18px; }.revenueBenefits { grid-template-columns:1fr; gap:11px; padding:4px 2px 6px; }.earning { min-height:0; padding:28px 18px 24px; }.earning strong { font-size:clamp(56px,16vw,88px); }.earningVisual { right:4%; left:4%; } }
+
+
+/* Clear the hero's overlapping trust strip above the gameplay showcase. */
+.hero + :global(#experience) { padding-top: 90px; }

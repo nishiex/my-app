@@ -38,6 +38,7 @@ import { Globe as InteractiveGlobe } from "@/components/ui/globe";
 import { Globe as TerritoryGlobe } from "@/components/ui/cobe-globe";
 import { GLOBE_LOCATIONS, GLOBE_ROUTES } from "@/components/ui/globe-locations";
 import styles from "./distributors.module.css";
+import GameplayShowcase from "@/components/sections/GameplayShowcase";
 
 const benefits: { icon: LucideIcon; title: string; text: string }[] = [
   {
@@ -733,6 +734,8 @@ export default function DistributorPage() {
             </div>
           </div>
         </section>
+
+        <GameplayShowcase />
 
         <section id="why-distribute" className={styles.section}>
           <div className={styles.container}>
