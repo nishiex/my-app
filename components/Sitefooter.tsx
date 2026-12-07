@@ -66,13 +66,7 @@ export default function SiteFooter() {
             </h2>
 
             <nav className="flex flex-col gap-1" aria-label="Quick links">
-              <a
-                href={homeAnchor("#home")}
-                className="group flex items-center gap-2 py-1.5 text-sm text-slate-400 transition-colors hover:text-white"
-              >
-                Home
-              </a>
-
+             
               <a
                 href={homeAnchor("#about")}
                 className="group flex items-center gap-2 py-1.5 text-sm text-slate-400 transition-colors hover:text-white"

@@ -44,7 +44,6 @@ export function CTA({
 export function Navigation({ config }: { config: LandingConfig }) {
   const [open, setOpen] = useState(false);
   const pages = [
-    ["Home", "/"],
     ["Events", "/events/"],
     ["Location Partners", "/location-partners/"],
     ["Corporates", "/corporates/"],
