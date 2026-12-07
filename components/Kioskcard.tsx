@@ -70,7 +70,7 @@ export function KioskVisual({ compact = false }: { compact?: boolean }) {
       ref={containerRef}
       className={[
         "relative z-10 flex w-full items-center justify-center",
-        compact ? "w-[94vw] max-w-[420px]" : "w-[94vw] max-w-[520px] md:w-[430px]",
+        compact ? "max-w-[420px]" : "max-w-[520px] md:w-[430px]",
       ].join(" ")}
     >
       {/* AMBIENT KIOSK GLOW */}

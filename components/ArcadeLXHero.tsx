@@ -191,7 +191,8 @@ export default function ArcadeLXHero() {
           flex-col
           items-center
           px-6
-          pb-28
+          pb-12
+          lg:pb-28
           pt-16
           lg:grid
           lg:grid-cols-[0.95fr_1.05fr]
@@ -398,7 +399,7 @@ export default function ArcadeLXHero() {
             RIGHT KIOSK
         ======================================================= */}
 
-                <div ref={kioskRef} className="hero-kiosk relative z-10">
+                <div ref={kioskRef} className="hero-kiosk relative z-10 w-full min-w-0 max-w-[520px]">
           <div className="block md:hidden">
             <KioskVisual compact />
           </div>
@@ -414,9 +415,10 @@ export default function ArcadeLXHero() {
 
       <div
         className="
-          absolute
-          bottom-0
-          left-0
+          relative
+          lg:absolute
+          lg:bottom-0
+          lg:left-0
           z-30
           w-full
           border-t
@@ -428,10 +430,12 @@ export default function ArcadeLXHero() {
         <div
           className="
             mx-auto
-            flex
+            grid
+            grid-cols-2
+            lg:flex
             max-w-[1320px]
-            overflow-x-auto
-            px-6
+            px-3
+            lg:px-6
             lg:px-10
           "
         >
@@ -499,14 +503,17 @@ function Feature({
       className="
         arcade-feature
         flex
-        min-w-[210px]
+        min-w-0
+        lg:min-w-[210px]
         flex-1
         items-center
         gap-3
         border-l
         border-white/[0.08]
-        px-5
-        py-5
+        px-2
+        py-4
+        sm:px-5
+        sm:py-5
         first:border-l-0
         lg:px-7
       "
