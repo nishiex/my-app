@@ -10,6 +10,7 @@ const links = [
   { label: "Location Partners", href: "/location-partners/" },
   { label: "Corporates", href: "/corporates/" },
   { label: "Real Estate", href: "/real-estate/" },
+  { label: "Distributors", href: "/distributors/" },
   { label: "Contact", href: "/contact" },
 ];
 
