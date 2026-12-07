@@ -84,7 +84,7 @@ export default function SiteHeader() {
                 </a>
               );
             })}
-            <div className="group relative">
+            <div className="group relative order-first">
               <a
                 href="/distributors/"
                 className={[
@@ -202,7 +202,7 @@ export default function SiteHeader() {
                   </a>
                 );
               })}
-              <div className="border-b border-white/[0.05] py-3">
+              <div className="order-first border-b border-white/[0.05] py-3">
                 <a
                   href="/distributors/"
                   onClick={closeMenu}
