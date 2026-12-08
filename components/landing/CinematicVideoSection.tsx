@@ -122,6 +122,13 @@ export default function CinematicVideoSection({
       )}
       <div ref={pinRef} className={styles.cinematicPin}>
         <div ref={frameRef} className={styles.cinematicFrame}>
+          <link
+            rel="preload"
+            href="/videos/games/boxing.webm"
+            as="video"
+            type="video/webm"
+            fetchPriority="high"
+          />
           <video
             src="/videos/games/boxing.webm"
             poster="/images/games/Knock_Out_Boxing_512x512.png"
@@ -129,7 +136,7 @@ export default function CinematicVideoSection({
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
             aria-label="ARCADELX boxing gameplay"
           />
           <div className={styles.cinematicShade} />
