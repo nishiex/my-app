@@ -36,6 +36,7 @@ import {
   DirectContact,
 } from "./Interactions";
 import styles from "./landing.module.css";
+import CinematicVideoSection from "./CinematicVideoSection";
 const icons = [
   Users,
   Trophy,
@@ -167,14 +168,19 @@ function Portfolio({ slug }: { slug: Slug }) {
           return (
             <article key={s.title}>
               <div className={styles.solutionArt}>
-                {s.image ? (
-                  <Image
-                    src={s.image}
-                    alt="ARCADELX motion gaming kiosk"
-                    width={300}
-                    height={420}
-                    sizes="(max-width:700px) 80vw, 25vw"
+                {s.video ? (
+                  <video
+                    src={s.video}
+                    poster={s.image}
+                    muted
+                    loop
+                    autoPlay
+                    playsInline
+                    preload="metadata"
+                    aria-label={`${s.title} gameplay preview`}
                   />
+                ) : s.image ? (
+                  <Image src={s.image} alt="ARCADELX motion gaming kiosk" width={300} height={420} sizes="(max-width:700px) 80vw, 25vw" />
                 ) : (
                   <>
                     <Icon strokeWidth={1} />
@@ -758,7 +764,9 @@ export default function LandingPage({ slug }: { slug: Slug }) {
             )}
           </section>
         )}
-        {!estate && (
+        {slug === "corporates" ? (
+          <CinematicVideoSection />
+        ) : !estate && (
           <section
             id="experience"
             className={`${styles.section} ${styles.experience}`}

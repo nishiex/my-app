@@ -537,6 +537,11 @@
   object-fit: contain;
   margin-top: 24px;
 }
+.solutionArt video {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
 .solutionCopy {
   padding: 25px;
 }
@@ -1489,6 +1494,9 @@
   .solutionArt img {
     height: 170px;
   }
+  .solutionArt video {
+    height: 100%;
+  }
   .solutionArt > svg {
     width: 60px;
   }
@@ -2072,11 +2080,16 @@
   max-width: 1320px;
   margin: 0 auto;
   padding: 78px 24px 34px;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.42fr) minmax(0, 1fr);
+  column-gap: clamp(28px, 5vw, 76px);
+  align-items: center;
 }
 .corporateHeader {
-  max-width: 920px;
-  margin: 0 auto;
-  text-align: center;
+  min-width: 0;
+  max-width: 520px;
+  margin: 0;
+  text-align: left;
 }
 .corporateEyebrow {
   display: inline-flex;
@@ -2100,7 +2113,8 @@
   font-weight: 600;
 }
 .corporateHeader h1 {
-  font-size: clamp(3.2rem, 6.25vw, 6.35rem);
+  max-width: 8ch;
+  font-size: clamp(2.8rem, 4.2vw, 4.6rem);
   font-weight: 450;
   line-height: 0.96;
   letter-spacing: -0.075em;
@@ -2118,20 +2132,20 @@
 }
 .corporateHeader > p {
   max-width: 660px;
-  margin: 25px auto 0;
+  margin: 25px 0 0;
   color: #aebfd0;
   font-size: 17px;
   line-height: 1.7;
 }
 .corporateHeader .heroActions {
-  justify-content: center;
+  justify-content: flex-start;
   margin-top: 30px;
 }
 .corporateStage {
   position: relative;
   aspect-ratio: 2.15 / 1;
   max-height: 550px;
-  margin-top: 54px;
+  margin-top: 0;
   overflow: hidden;
   border: 1px solid #9dc7ee32;
   border-radius: 24px;
@@ -2224,6 +2238,7 @@
   color: #82ddff;
 }
 .corporateMetrics {
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0;
@@ -2256,6 +2271,132 @@
 .corporateMetrics small {
   color: #94a9bd;
   font-size: 10px;
+}
+
+.cinematicSection {
+  position: relative;
+  isolation: isolate;
+  z-index: 2;
+  height: 210svh;
+  overflow: visible;
+  background: #040b18;
+}
+.cinematicPin {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100svh;
+  overflow: visible;
+  background: #040b18;
+}
+.cinematicFrame {
+  position: relative;
+  width: min(64vw, 980px);
+  height: 58svh;
+  overflow: hidden;
+  border: 1px solid #a4d5f34d;
+  border-radius: 24px;
+  background: #081222;
+  box-shadow: 0 28px 80px #02091399, 0 0 0 10px #6ca5d308;
+  will-change: width, height, border-radius;
+}
+.cinematicFrame video,
+.cinematicShade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cinematicFrame video {
+  object-fit: cover;
+  object-position: center;
+}
+.cinematicShade {
+  background:
+    linear-gradient(90deg, #040b18db 0%, #040b1875 38%, #040b1812 74%),
+    linear-gradient(0deg, #040b18d9 0%, transparent 55%);
+  pointer-events: none;
+}
+.cinematicContent {
+  position: absolute;
+  z-index: 2;
+  left: clamp(24px, 8vw, 120px);
+  bottom: clamp(34px, 12vh, 120px);
+  max-width: 560px;
+  opacity: 0;
+  transform: translateY(24px);
+}
+.cinematicKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #a9dcff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.cinematicKicker i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #45eff1;
+  box-shadow: 0 0 12px #45eff1;
+}
+.cinematicContent h2 {
+  max-width: 12ch;
+  margin: 18px 0 16px;
+  color: #f4f6fc;
+  font-family: ArcadeSpace, Arial, sans-serif;
+  font-size: clamp(2.4rem, 5.2vw, 5.4rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.07em;
+}
+.cinematicContent h2 em {
+  color: #a8d9ff;
+  font-style: normal;
+}
+.cinematicContent p {
+  max-width: 430px;
+  color: #c5d2df;
+  font-size: 17px;
+  line-height: 1.65;
+}
+.cinematicActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 26px;
+}
+.cinematicActions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.cinematicActions > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #b8c8d8;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.cinematicActions > span svg {
+  color: #45eff1;
+}
+.cinematicCounter {
+  position: absolute;
+  z-index: 2;
+  top: 22px;
+  right: 26px;
+  color: #d6e6f5a6;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
 }
 
 .heroEstate {
@@ -2480,6 +2621,42 @@
   .corporateStage {
     aspect-ratio: 1.55 / 1;
   }
+  .corporateHeader h1 {
+    font-size: clamp(2.9rem, 5vw, 4.8rem);
+  }
+  .cinematicSection {
+    height: 180svh;
+  }
+  .cinematicFrame {
+    width: 86vw;
+    height: 54svh;
+    border-radius: 18px;
+  }
+  .cinematicContent {
+    right: 22px;
+    left: 22px;
+    bottom: 34px;
+  }
+  .cinematicContent h2 {
+    max-width: 10ch;
+    font-size: clamp(2.35rem, 12vw, 4rem);
+  }
+  .cinematicContent p {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .cinematicActions {
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .cinematicActions a {
+    width: 100%;
+  }
+  .cinematicCounter {
+    top: 17px;
+    right: 18px;
+    font-size: 8px;
+  }
   .corporateKiosk {
     left: 9%;
   }
@@ -2566,6 +2743,7 @@
     letter-spacing: 0.15em;
   }
   .corporateInner {
+    display: block;
     padding: 64px 20px 26px;
   }
   .corporateHeader h1 {
@@ -2583,6 +2761,7 @@
     font-size: 13px;
   }
   .corporateStage {
+    margin-top: 42px;
     aspect-ratio: 0.92 / 1;
     margin-top: 38px;
     border-radius: 18px;
