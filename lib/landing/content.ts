@@ -1,6 +1,6 @@
 export type Slug = 'events' | 'location-partners' | 'corporates' | 'real-estate';
 export type Field = { name: string; label: string; options?: string[]; type?: string; optional?: boolean };
-export type Item = { title: string; text: string; image?: string };
+export type Item = { title: string; text: string; image?: string; video?: string };
 export type LandingConfig = {
  slug: Slug; audience: string; title: string; highlight: string; description: string; cta: string; secondary: string; secondaryTarget: string; hero: string; features: string[]; benefits: Item[]; proposition: string; propositionText: string; venues: string[]; venueImages: string[]; steps: Item[]; fields: Field[]; faqs: [string,string][]; final: string;
 };

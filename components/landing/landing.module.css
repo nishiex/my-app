@@ -2281,6 +2281,79 @@
   overflow: visible;
   background: #040b18;
 }
+.cinematicHeroSection {
+  position: relative;
+  isolation: isolate;
+  z-index: 2;
+  /* Reserve the full pin duration plus the pinned viewport. */
+  height: calc(100dvh + max(155dvh, 1050px));
+  overflow: visible;
+  background: #040b18;
+}
+.cinematicHeroIntro {
+  position: relative;
+  z-index: 4;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(96px, 12vh, 150px) 24px 0;
+  background: linear-gradient(180deg, #040b18 0%, #040b18f5 72%, transparent 100%);
+  text-align: center;
+}
+.cinematicHeroKicker {
+  display: inline-flex;
+  align-items: center;
+  color: #8bdfff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.cinematicHeroIntro h1 {
+  max-width: 14ch;
+  margin: 20px auto 18px;
+  color: #f4f6fc;
+  font-family: ArcadeSpace, Arial, sans-serif;
+  font-size: clamp(2.6rem, 5.2vw, 5.2rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.075em;
+}
+.cinematicHeroIntro h1 em {
+  color: #a8d9ff;
+  font-style: normal;
+}
+.cinematicHeroIntro p {
+  max-width: 600px;
+  margin: 0 auto;
+  color: #b9c8d8;
+  font-size: clamp(14px, 1.4vw, 18px);
+  line-height: 1.6;
+}
+.cinematicHeroActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 26px;
+}
+.cinematicHeroActions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.cinematicHeroActions span {
+  color: #9eb2c7;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.cinematicHeroSection > .cinematicPin {
+  position: absolute;
+  inset: 0;
+}
+.cinematicHeroSection .cinematicFrame {
+  transform: translateY(20vh);
+}
 .cinematicPin {
   position: relative;
   z-index: 3;
@@ -2626,6 +2699,25 @@
   }
   .cinematicSection {
     height: 180svh;
+  }
+  .cinematicHeroIntro {
+    padding-top: 88px;
+  }
+  .cinematicHeroIntro h1 {
+    max-width: 11ch;
+    font-size: clamp(2.45rem, 11vw, 4.5rem);
+  }
+  .cinematicHeroIntro p {
+    max-width: 460px;
+    font-size: 14px;
+  }
+  .cinematicHeroActions {
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .cinematicHeroActions a {
+    width: 100%;
+    justify-content: center;
   }
   .cinematicFrame {
     width: 86vw;

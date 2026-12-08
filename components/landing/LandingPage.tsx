@@ -15,9 +15,6 @@ import {
   Palette,
   Ruler,
   ArrowUpRight,
-  Building2,
-  CalendarClock,
-  CircleCheck,
   Play,
 } from "lucide-react";
 import {
@@ -577,48 +574,6 @@ function EventsHero({ c, slug }: { c: LandingConfig; slug: Slug }) {
   );
 }
 
-function CorporateHero({ c, slug }: { c: LandingConfig; slug: Slug }) {
-  return (
-    <section className={`${styles.hero} ${styles.heroCorporate}`} aria-label="ARCADELX corporate workplace solutions">
-      <div className={styles.corporateGrid} aria-hidden="true" />
-      <div className={styles.corporateInner}>
-        <div className={styles.corporateHeader}>
-          <span className={styles.corporateEyebrow}><Building2 size={15} /> {c.audience}<b>WORKPLACE / 01</b></span>
-          <h1>
-            <span>{c.title}</span>
-            <em>{c.highlight}</em>
-          </h1>
-          <p>{c.description}</p>
-          <div className={styles.heroActions}>
-            <CTA source={slug}>{c.cta}</CTA>
-            <CTA source={slug} href={`#${c.secondaryTarget}`} secondary>
-              {c.secondary}
-            </CTA>
-          </div>
-        </div>
-        <div className={styles.corporateStage}>
-          <Image src={c.hero} alt="" fill priority sizes="(max-width:760px) 100vw, 1120px" />
-          <div className={styles.corporateStageShade} />
-          <div className={styles.corporateStageLabel}><span>ARCADELX / OFFICE EDITION</span><span>01—06</span></div>
-          <div className={styles.corporateKiosk}>
-            <Image src="/gallery/firstimage.png" alt="ARCADELX workplace gaming kiosk" width={300} height={500} priority sizes="(max-width:760px) 42vw, 220px" />
-          </div>
-          <div className={styles.corporateSignal}>
-            <CircleCheck size={17} />
-            <span><strong>Designed for real teams</strong><small>Active breaks · shared wins · managed support</small></span>
-          </div>
-          <div className={styles.corporateStagePlay}><Play size={14} fill="currentColor" /><span>See the experience</span></div>
-        </div>
-        <div className={styles.corporateMetrics}>
-          <div><CalendarClock size={18} /><span><strong>Fresh every quarter</strong><small>Rotational game content</small></span></div>
-          <div><Users size={18} /><span><strong>Built for teams</strong><small>Low-friction, shared play</small></span></div>
-          <div><Headphones size={18} /><span><strong>Always supported</strong><small>Managed technical care</small></span></div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function RealEstateHero({ c, slug }: { c: LandingConfig; slug: Slug }) {
   return (
     <section className={`${styles.hero} ${styles.heroEstate}`} aria-label="ARCADELX real estate solutions">
@@ -669,10 +624,10 @@ export default function LandingPage({ slug }: { slug: Slug }) {
       <div id="landing-content">
         {slug === "events" ? (
           <EventsHero c={c} slug={slug} />
-        ) : slug === "corporates" ? (
-          <CorporateHero c={c} slug={slug} />
         ) : slug === "real-estate" ? (
           <RealEstateHero c={c} slug={slug} />
+        ) : slug === "corporates" ? (
+          <CinematicVideoSection variant="hero" />
         ) : (
           <StandardHero c={c} slug={slug} />
         )}
@@ -764,9 +719,7 @@ export default function LandingPage({ slug }: { slug: Slug }) {
             )}
           </section>
         )}
-        {slug === "corporates" ? (
-          <CinematicVideoSection />
-        ) : !estate && (
+        {!estate && (
           <section
             id="experience"
             className={`${styles.section} ${styles.experience}`}

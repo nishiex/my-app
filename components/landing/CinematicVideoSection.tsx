@@ -8,6 +8,9 @@ import { CTA } from "./Interactions";
 import styles from "./landing.module.css";
 
 type Setup = (scope: HTMLElement) => void | (() => void);
+type CinematicVideoSectionProps = {
+  variant?: "section" | "hero";
+};
 
 function useGSAP(setup: Setup, scope: React.RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
@@ -19,11 +22,15 @@ function useGSAP(setup: Setup, scope: React.RefObject<HTMLElement | null>) {
   }, [scope, setup]);
 }
 
-export default function CinematicVideoSection() {
+export default function CinematicVideoSection({
+  variant = "section",
+}: CinematicVideoSectionProps) {
+  const isHero = variant === "hero";
   const sectionRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const introRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -32,6 +39,7 @@ export default function CinematicVideoSection() {
     const pin = pinRef.current;
     const frame = frameRef.current;
     const content = contentRef.current;
+    const intro = introRef.current;
     if (!section || !pin || !frame || !content) return;
 
     const reducedMotion = window.matchMedia(
@@ -76,16 +84,42 @@ export default function CinematicVideoSection() {
         0.76,
       );
 
+    if (isHero) {
+      timeline.to(frame, { y: 0, ease: "none", duration: 0.76 }, 0);
+    }
+
+    if (intro) {
+      timeline.to(intro, { opacity: 0, y: -24, duration: 0.2 }, 0.56);
+    }
+
     return () => timeline.scrollTrigger?.kill();
   }, sectionRef);
 
   return (
     <section
       ref={sectionRef}
-      id="experience"
-      className={styles.cinematicSection}
+      id={isHero ? "corporate-cinematic-hero" : "experience"}
+      className={isHero ? styles.cinematicHeroSection : styles.cinematicSection}
       aria-labelledby="corporate-cinematic-title"
     >
+      {isHero && (
+        <div ref={introRef} className={styles.cinematicHeroIntro}>
+          <span className={styles.cinematicHeroKicker}>FOR CORPORATE WORKPLACES</span>
+          <h1>
+            Transform your workplace into an <em>interactive engagement zone.</em>
+          </h1>
+          <p>
+            Make room for active breaks, friendly competition and real team
+            connection with controller-free motion gaming.
+          </p>
+          <div className={styles.cinematicHeroActions}>
+            <CTA source="corporates" href="#enquire">
+              Book Corporate Demo <ArrowUpRight size={16} />
+            </CTA>
+            <span>No controllers. Just play.</span>
+          </div>
+        </div>
+      )}
       <div ref={pinRef} className={styles.cinematicPin}>
         <div ref={frameRef} className={styles.cinematicFrame}>
           <video
