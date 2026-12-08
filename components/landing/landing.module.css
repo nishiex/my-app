@@ -2293,7 +2293,7 @@
 .cinematicHeroIntro {
   position: relative;
   z-index: 4;
-  max-width: 980px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: clamp(96px, 12vh, 150px) 24px 0;
   background: linear-gradient(180deg, #040b18 0%, #040b18f5 72%, transparent 100%);
