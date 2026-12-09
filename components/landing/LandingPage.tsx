@@ -177,7 +177,7 @@ function Portfolio({ slug }: { slug: Slug }) {
                     aria-label={`${s.title} gameplay preview`}
                   />
                 ) : s.image ? (
-                  <Image src={s.image} alt="ARCADELX motion gaming kiosk" width={300} height={420} sizes="(max-width:700px) 80vw, 25vw" />
+                  <Image src={s.image} alt={`${s.title} game preview`} width={1280} height={720} sizes="(max-width:700px) 100vw, (max-width:1100px) 50vw, 33vw" className={styles.solutionGameImage} />
                 ) : (
                   <>
                     <Icon strokeWidth={1} />
@@ -525,7 +525,6 @@ function EventsHero({ c, slug }: { c: LandingConfig; slug: Slug }) {
         <div className={`${styles.eventsLight} ${styles.eventsLightTwo}`} />
       </div>
       <div className={styles.eventsTopline}>
-        <span>ARCADELX / LIVE ACTIVATIONS</span>
         <span className={styles.eventsToplinePulse}><i /> Booking now · 2026</span>
       </div>
       <div className={styles.eventsInner}>

@@ -10,8 +10,6 @@ import {
   BarChart3,
   Building2,
   Check,
-  ChevronDown,
-  CircleHelp,
   Coins,
   Clapperboard,
   Coffee,
@@ -1040,29 +1038,18 @@ export default function DistributorPage() {
           <div className={`${styles.container} ${styles.faqLayout}`}>
             <div>
               <SectionHeading
-                eyebrow="GOOD TO KNOW"
-                title={
-                  <>
-                    Frequently asked <em>questions.</em>
-                  </>
-                }
+                eyebrow="A LITTLE MORE CLARITY"
+                title={<>Good questions.<br />Clear answers.</>}
               >
-                Have another question? Share it in your application and our team
-                can help.
+                Have another question? Share it in your application and our team can help.
               </SectionHeading>
-              <CircleHelp
-                className={styles.faqDecor}
-                size={180}
-                strokeWidth={0.4}
-                aria-hidden="true"
-              />
             </div>
             <div className={styles.faqList}>
               {faqs.map(([question, answer]) => (
                 <details key={question} data-reveal>
                   <summary>
                     {question}
-                    <ChevronDown size={20} />
+                    <span aria-hidden="true">+</span>
                   </summary>
                   <p>{answer}</p>
                 </details>

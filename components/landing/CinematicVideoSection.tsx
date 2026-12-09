@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Check } from "lucide-react";
@@ -162,7 +163,17 @@ export default function CinematicVideoSection({
               </span>
             </div>
           </div>
-          <span className={styles.cinematicCounter}>BOXING / 01—06</span>
+          <span className={styles.cinematicCounter}>
+            <Image
+              src="/gallery/Group-1.png"
+              alt=""
+              width={28}
+              height={24}
+              className={styles.cinematicCounterIcon}
+              aria-hidden="true"
+            />
+            <span>BOXING</span>
+          </span>
         </div>
       </div>
     </section>
