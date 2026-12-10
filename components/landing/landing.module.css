@@ -2055,6 +2055,9 @@
   gap: 18px;
   padding-right: 18px;
 }
+.eventsTickerSet + .eventsTickerSet {
+  display: none;
+}
 .eventsTicker i {
   width: 5px;
   height: 5px;
@@ -2858,6 +2861,9 @@
   .eventsTickerSet {
     gap: 13px;
     padding-right: 13px;
+  }
+  .eventsTickerSet + .eventsTickerSet {
+    display: flex;
   }
   .corporateInner {
     display: block;
