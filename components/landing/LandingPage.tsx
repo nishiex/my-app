@@ -567,7 +567,14 @@ function EventsHero({ c, slug }: { c: LandingConfig; slug: Slug }) {
         </div>
       </div>
       <div className={styles.eventsTicker} aria-hidden="true">
-        <span>PLAY TOGETHER</span><i /> <span>MOVE THE ROOM</span><i /> <span>MAKE IT MEMORABLE</span><i /> <span>PLAY TOGETHER</span>
+        <div className={styles.eventsTickerTrack}>
+          <div className={styles.eventsTickerSet}>
+            <span>PLAY TOGETHER</span><i /> <span>MOVE THE ROOM</span><i /> <span>MAKE IT MEMORABLE</span><i /> <span>PLAY TOGETHER</span>
+          </div>
+          <div className={styles.eventsTickerSet}>
+            <span>PLAY TOGETHER</span><i /> <span>MOVE THE ROOM</span><i /> <span>MAKE IT MEMORABLE</span><i /> <span>PLAY TOGETHER</span>
+          </div>
+        </div>
       </div>
     </section>
   );

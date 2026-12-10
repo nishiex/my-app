@@ -2035,7 +2035,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
   overflow: hidden;
   padding: 14px 20px;
   border-top: 1px solid #f076ed2f;
@@ -2045,6 +2044,16 @@
   font-weight: 700;
   letter-spacing: 0.22em;
   white-space: nowrap;
+}
+.eventsTickerTrack {
+  display: flex;
+  width: max-content;
+}
+.eventsTickerSet {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: 18px;
 }
 .eventsTicker i {
   width: 5px;
@@ -2682,6 +2691,7 @@
 @keyframes eventsOrbitSpinReverse { to { transform: translate(-50%, -50%) rotate(-332deg); } }
 @keyframes eventsKioskFloat { 50% { transform: translate(-50%, -10px); } }
 @keyframes eventsPulse { 50% { opacity: 0.35; transform: scale(0.7); } }
+@keyframes eventsTickerLoop { to { transform: translateX(-50%); } }
 @keyframes corporateKioskLift { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes estateMediaIn { from { opacity: 0; transform: translate(26px, 32px); } to { opacity: 1; transform: translateY(12px); } }
 
@@ -2838,9 +2848,16 @@
   }
   .eventsTicker {
     justify-content: flex-start;
-    gap: 13px;
     font-size: 8px;
     letter-spacing: 0.15em;
+  }
+  .eventsTickerTrack {
+    animation: eventsTickerLoop 18s linear infinite;
+    will-change: transform;
+  }
+  .eventsTickerSet {
+    gap: 13px;
+    padding-right: 13px;
   }
   .corporateInner {
     display: block;
